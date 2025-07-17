@@ -3,6 +3,8 @@ import tempfile
 import os
 from pyngrok import ngrok
 import getpass
+import time
+import shutil
 
 def clone_repo(repo_url, dest):
     print("Cloning repo...")
@@ -34,7 +36,8 @@ def setup_repo(repo_url, dest):
     return python_executable
 
 def launch_server(repo_url, entry, port):
-    with tempfile.TemporaryDirectory() as temp_dir:
+    temp_dir = tempfile.mkdtemp()
+    try:
         python = setup_repo(repo_url, temp_dir)
 
         auth_token = getpass.getpass("ngrok Auth Token: ")
@@ -45,7 +48,6 @@ def launch_server(repo_url, entry, port):
         assert public_url
         print(f"Server running on {public_url}")
 
-        # Start the server process and wait for it to finish, keeping the tunnel open
         proc = subprocess.Popen([python, entry])
         try:
             proc.wait()
@@ -55,3 +57,11 @@ def launch_server(repo_url, entry, port):
             ngrok.disconnect(public_url)
             proc.terminate()
             proc.wait()
+    finally:
+        # Wait a bit to ensure all handles are released
+        for _ in range(5):
+            try:
+                shutil.rmtree(temp_dir)
+                break
+            except PermissionError:
+                time.sleep(1)
