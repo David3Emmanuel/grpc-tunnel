@@ -17,7 +17,16 @@ classifiers = [
 ]
 license = "Apache-2.0"
 license-files = ["LICEN[CS]E*"]
+dependencies = [
+  "click",
+  "grpcio",
+  "grpcio-tools",
+  "pyngrok"
+]
 
 [project.urls]
 Homepage = "https://github.com/David3Emmanuel/grpc-tunnel"
 Issues = "https://github.com/David3Emmanuel/grpc-tunnel/issues"
+
+[project.scripts]
+grpc-tunnel = "grpc_tunnel.cli:main"
