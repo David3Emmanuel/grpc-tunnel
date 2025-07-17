@@ -9,6 +9,6 @@ def main():
 @click.argument('repo_url', required=True)
 @click.option('--entry', required=True, help='Entrypoint script to run after cloning')
 @click.option('--port', default=50051, show_default=True, help='Port to expose the gRPC server on')
-def server(repo_url, entry):
+def server(repo_url, entry, port):
     """Launch server from a GitHub repo."""
-    launch_server(repo_url, entry)
+    launch_server(repo_url, entry, port)
