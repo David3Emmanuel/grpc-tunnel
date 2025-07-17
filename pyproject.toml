@@ -1,0 +1,23 @@
+[build-system]
+requires = ["hatchling >= 1.26"]
+build-backend = "hatchling.build"
+
+[project]
+name = "grpc_tunnel"
+version = "0.0.1"
+authors = [
+  { name="David Emmanuel", email="david3emmanuel@gmail.com" },
+]
+description = "Expose your local gRPC server over the internet using ngrok."
+readme = "README.md"
+requires-python = ">=3.9"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+]
+license = "Apache-2.0"
+license-files = ["LICEN[CS]E*"]
+
+[project.urls]
+Homepage = "https://github.com/David3Emmanuel/grpc-tunnel"
+Issues = "https://github.com/David3Emmanuel/grpc-tunnel/issues"
